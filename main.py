@@ -10,6 +10,9 @@ Writes one original four-line game pitch (Tidekeeper's Last Light) to
 import os
 import sys
 
+# The pitch is a fixed string on purpose: the jam asks for a game worth
+# replaying a hundred times, and a deterministic entry makes the pitch
+# itself verifiable — the same four lines on every run.
 ENTRY = """Name: Tidekeeper's Last Light
 Hook: You are the last lighthouse keeper on a drowning coast, and every night the sea steals a little more of your island.
 Core loop: In the first 30 seconds you crank the lamp to full beam, spot a drifting boat in the dark, and steer its light home before the rocks take it.
@@ -17,6 +20,8 @@ Why replay: Each night the tide redraws the coastline, storms shuffle the rocks,
 
 
 def main() -> None:
+    # Optional output-path argument: the default is /output/entry.txt,
+    # but passing a path lets each run write somewhere private.
     out_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(out_path)
     if parent:
